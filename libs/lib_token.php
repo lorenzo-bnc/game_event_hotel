@@ -2,7 +2,6 @@
 
 $GLOBALS["cle_secrete"] = "875b71e974075d5b65960329fcdc48ca6c3f9801dcc9429835dd91c029c292fc";
 
-
 function base64url_encode($data){
     $b64 = base64_encode($data);
 

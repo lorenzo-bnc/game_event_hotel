@@ -1,48 +1,138 @@
 <?php
+    include('./libs/lib_auth.php');
+    include("./libs/lib_log.php");
 
-include('./libs/lib_bdd.php');
+    verifCnx();
+    $is_admin = isAdmin($_COOKIE['auth']);
+    $lesEvenements = null;
+    $payload = getPayloadJWT($_COOKIE["auth"]);
+    $idUser = $payload["id_utilisateur"];
 
-$pdo = getDB();
-
-        $rqt = "SELECT * FROM evenements";
-
-        $execution = $pdo->query($rqt);
-
-        $result = $execution->fetchAll(PDO::FETCH_ASSOC);
+    $pdo = getDB();
+    try{
+        $rqt = "SELECT *
+            FROM evenements";
+            
+        $stmt = $pdo->prepare($rqt);
+        $stmt->execute();
+        $lesEvenements = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+    catch(PDOException $error){
+        addLog($error->getMessage(), "WARN");
+    }
+    
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Page d'acceuil des différents évenements</title>
-  <link rel="stylesheet" href="./CSS/styles.css" >
+    <?php require_once('./includes/header.php'); ?>
+    <title>Accueil</title>
 </head>
 <body>
-     
+    <header>
+        <?php require_once('./includes/navbar.php'); ?>
+    </header>
+    <main>
+        <div class="grid">
+            <?php
+                foreach($lesEvenements as $unEvenement){
+                    $nb_inscrits = 0;
+                    try{
+                        $rqt = "SELECT nb_inscrits_evenement(:id_event)";
 
-    <div class="container">
-        <?php
-            foreach($result as $unResult){
-              
-                echo "<div class='container4'>"; 
-                echo '<div><p>'.$unResult['nom'].'</p></div>';
-                echo '<div><p>'.$unResult['description'].'</p></div>';
-                echo '<div><p>'.$unResult['places_max'].'</p></div>';
-                echo '<div><p>'.$unResult['date_heure_debut'].'</p></div>';
-                echo '<div><p>'.$unResult['date_heure_fin_prevue'].'</p></div>';
-                echo '<div><p>'.$unResult['date_heure_fin'].'</p></div>';
-                echo '<div><p>'.$unResult['date_heure_debut_prevue'].'</p></div>';
-                echo "</div>";
-            }
-        ?>
-        <div class="container1">
+                        $stmt = $pdo->prepare($rqt);
+                        $stmt->execute([
+                            ":id_event" => $unEvenement['id_evenement']
+                        ]);
 
+                        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+                        $nb_inscrits = $result["nb_inscrits_evenement('".$unEvenement['id_evenement']."')"];
+                    }
+                    catch(PDOException $error){
+                        addLog($error->getMessage(), "WARN");
+                    }
+
+                    $places = $nb_inscrits.'/'.$unEvenement['places_max'];
+                    $color = "green";
+
+                    if($nb_inscrits == $unEvenement['places_max']){
+                        $places = "COMPLET !";
+                        $color = "red";
+                    }
+                    else if($nb_inscrits >= ($unEvenement['places_max']/2)){
+                        $color = "#c78203";
+                    }
+
+                    try{
+                        $rqt = "SELECT COUNT(*) as reponse
+                            FROM inscriptions
+                            WHERE id_evenement = :id_event
+                            AND id_spectateur = :id_user";
+
+                        $stmt = $pdo->prepare($rqt);
+                        $stmt->execute([
+                            ":id_event" => $unEvenement['id_evenement'],
+                            ":id_user" => $idUser,
+                        ]);
+
+                        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+                        $dejaInscrit = $result["reponse"];
+                    }
+                    catch(PDOException $error){
+                        addLog($error->getMessage(), "WARN");
+                    }
+
+                    $inscrit = "S'inscrire";
+                    $action = "subscribe.php";
+
+                    if($dejaInscrit){
+                        $inscrit = "Se désinscrire";
+                        $action = "unsubscribe.php";
+                    }
+
+                    if(!$is_admin){
+                        echo <<<HTML
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3>{$unEvenement['nom']}</h3>
+                                    <p style="background-color:{$color};" class="places">{$places}</p>
+                                </div>
+                                <hr>
+                                <img src="{$unEvenement['image_url']}" class="event"/>
+                                <hr>
+                                <div>
+                                    <p>{$unEvenement['description']}</p>
+                                    <p>{$unEvenement['date_heure_debut_prevue']}</p>
+                                </div>
+                                <button onclick="./AJAX/{$action}">{$inscrit}</button>
+                            </div>
+                        HTML;
+                    }
+                    else{
+                        echo <<<HTML
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3>{$unEvenement['nom']}</h3>
+                                    <p style="background-color:{$color};" class="places">{$places}</p>
+                                </div>
+                                <hr>
+                                <img src="{$unEvenement['image_url']}" class="event"/>
+                                <hr>
+                                <div>
+                                    <p>{$unEvenement['description']}</p>
+                                    <p>{$unEvenement['date_heure_debut_prevue']}</p>
+                                </div>
+                            </div>
+                        HTML;
+                    }
+                    
+                }
+            ?>            
         </div>
-        <div class="container2">
-        </div>
-        <div class="container3"></div>
-    </div>
+    </main>
+    <footer>
+
+    </footer>
 </body>
 </html>

@@ -1,9 +1,9 @@
-<!-- Dev by Astou  -->
+<!-- Dev by Lorenzo -->
 <?php
-include('./libs/lib_auth.php');
-verifCnx();
-$is_admin = isAdmin($_COOKIE['auth']);
+    include('./libs/lib_auth.php');
+    verifCnx();
 ?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>

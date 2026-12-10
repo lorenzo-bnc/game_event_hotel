@@ -1,64 +1,67 @@
 <?php
-include("./libs/lib_bdd.php");
-include("./libs/lib_token.php");
-
-if(isset($_COOKIE['auth'])){
-   if(checkJWT($_COOKIE['auth'])){
-        header('Location: index.php');
+    include("./libs/lib_bdd.php");
+    include("./libs/lib_token.php");
+    include("./libs/lib_log.php");
+    
+    if(isset($_COOKIE['auth'])){
+       if(checkJWT($_COOKIE['auth'])){
+            header('Location: index.php');
+        }
     }
-}
 
-if(isset($_POST["email"]) && isset($_POST["password"])){
-    try{
-        $pdo = getDB();
+    if(isset($_POST["email"]) && isset($_POST["password"])){
+        try{
+            $pdo = getDB();
 
-        $email = $_POST["email"];
-        $password = $_POST["password"];
+            $email = $_POST["email"];
+            $password = $_POST["password"];
 
-        $rqt = "SELECT COUNT(*) AS nb, id_utilisateur 
+            $rqt = "SELECT COUNT(*) AS nb, id_utilisateur, email
                 FROM utilisateurs
                 WHERE email = :email 
                 AND mot_de_passe = SHA2(:pwd, 256)";
 
-        $stmt = $pdo->prepare($rqt);
-        $stmt->execute([
-            ":email" => $email,
-            ":pwd" => $password
-        ]);
+            $stmt = $pdo->prepare($rqt);
+            $stmt->execute([
+                ":email" => $email,
+                ":pwd" => $password
+            ]);
 
-        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+            $result = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        if($result["nb"] == 1){
-            
-            echo "connexion réussie";
+            if($result["nb"] == 1){
+                echo "connexion réussie";
 
-            $expiration = date("Y-m-d H:i:s", strtotime("+15 minutes"));
+                $expiration = date("Y-m-d H:i:s", strtotime("+15 minutes"));
 
-            $idUser = $result["id_utilisateur"];
+                $idUser = $result["id_utilisateur"];
+                $emailUser = $result["email"];
 
-            $header = [
-                "alg" => "sha256",
-                "typ" => "JWT"
-            ];
+                $header = [
+                    "alg" => "sha256",
+                    "typ" => "JWT"
+                ];
 
-            $payload = [
-                "id_utilisateur" => "$idUser",
-                "expiration" => "$expiration"
-            ];
+                $payload = [
+                    "id_utilisateur" => "$idUser",
+                    "expiration" => "$expiration"
+                ];
 
-            $jwt = makeJWT($header, $payload);
-            setcookie("auth", $jwt);
+                $jwt = makeJWT($header, $payload);
+                setcookie("auth", $jwt);
 
-            header('Location: index.php');
+                addLog("$emailUser s'est connecté", "INFO");
+
+                header('Location: index.php');
+            }
+            else{
+                echo "connexion échouée";
+            }
         }
-        else{
-            echo "connexion échouée";
+        catch(PDOException $error){
+            addLog($error->getMessage(), "WARN");
         }
     }
-    catch(PDOException $error){
-        $error->getMessage();
-    }
-}
 ?>
 
 <!DOCTYPE html>

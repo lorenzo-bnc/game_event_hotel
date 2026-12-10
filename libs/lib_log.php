@@ -5,7 +5,7 @@ function addLog($message, $type){
     
     foreach($autorizedType as $aType){
         if($aType == strtoupper($type)){
-            $log = "[$aType] - $message;";
+            $log = "\n[$aType] - $message;";
             file_put_contents("./logs/log_".date("Y-m-d").".log", $log, FILE_APPEND);
         }
     }

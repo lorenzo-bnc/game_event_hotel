@@ -1,34 +1,98 @@
 :root{
     --bg-primary: rgb(30, 30, 30);
+    --bg-card: rgb(37, 37, 37);
     --color-primary: rgb(229, 229, 229);
     --bg-navbar: rgb(39, 39, 39);
+
+    --duree: 0.35s;
 }
 
 *{
     margin: 0;
     padding: 0;
-    color: black
+    color: var(--color-primary);
 }
 
 body{
     background-color: var(--bg-primary);
 }
 
-.container {
-    font-size: 16px;
-    font-family: 'Times New Roman', Times, serif;
-    background-color: pink;
-    display: flex;
-    margin-bottom: 12px;
-    border-radius: 5px;
+header{
+    padding: 20px;
 
+    background-color: var(--bg-navbar);
+}
+nav > ul{
+    display: flex;
+    justify-content: space-between;
+    padding: 0 15px 0 15px;
+    gap: 20px;
+
+    list-style: none;
+}
+nav > ul > div.link{
+    display: flex;
+    gap: 20px;
+}
+a{
+    text-decoration: none;
 }
 
-.container4{
-     margin-bottom: 12px;
-    border-radius: 5px;
-    border-color: blueviolet;
+main{
+    display: flex;
+    justify-content: center;
 
-    padding: 50%;
+    margin-top: 3rem;
 
+    width: 100%;
+    height: 90vh;
+}
+
+div.grid{
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 25px;
+}
+
+div.card{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    padding: 10px;
+    border-radius: 10px;
+
+    background-color: var(--bg-card);
+}
+
+div.card-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+button, input{
+    padding: 10px;
+
+    background-color: transparent;
+    border: solid gainsboro 1px;
+    border-radius: 10px;
+
+    transition: var(--duree);
+}
+button:hover, input:hover{
+    box-shadow: 0 0 10px gainsboro;
+}
+
+p.places{
+    padding: 8px;
+    font-weight: bold;
+}
+
+img.event {
+    width: 400px;
+    height: 250px;
+    
+    border-radius: 10px;
 }

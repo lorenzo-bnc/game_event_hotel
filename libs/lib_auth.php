@@ -15,8 +15,8 @@ function isAdmin($jwt){
         $pdo = getDB();
 
         $rqt = "SELECT COUNT(*) AS nb 
-                FROM organisateurs
-                WHERE id_organisateur = :id_utilisateur";
+            FROM organisateurs
+            WHERE id_organisateur = :id_utilisateur";
 
         $stmt = $pdo->prepare($rqt);
         $stmt->execute([
