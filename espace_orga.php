@@ -90,6 +90,7 @@
                                         <p>{$unEvenement['description']}</p>
                                         <p>{$unEvenement['date_heure_debut_prevue']}</p>
                                     </div>
+                                    <button>Modifier</button>
                                 </div>
                             HTML;
                         }
