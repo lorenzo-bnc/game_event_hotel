@@ -39,6 +39,7 @@
                 foreach($lesEvenements as $unEvenement){
                     $nb_inscrits = 0;
                     $id_event = $unEvenement['id_evenement'];
+                    
                     try{
                         $rqt = "SELECT nb_inscrits_evenement(:id_event)";
 
@@ -90,11 +91,11 @@
                     }
 
                     $inscrit = "S'inscrire";
-                    $action = "subscribe()";
+                    $action = "subscribe($id_event)";
 
                     if($dejaInscrit){
                         $inscrit = "Se désinscrire";
-                        $action = "unsubscribe()";
+                        $action = "unsubscribe($id_event)";
                     }
 
                     if(!$is_admin){
@@ -111,7 +112,7 @@
                                     <p>{$unEvenement['description']}</p>
                                     <p>{$unEvenement['date_heure_debut_prevue']}</p>
                                 </div>
-                                <button onclick="subscribe()">{$inscrit}</button>
+                                <button onclick="$action">{$inscrit}</button>
                             </div>
                         HTML;
                     }

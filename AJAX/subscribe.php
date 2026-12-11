@@ -11,6 +11,7 @@
 
     if(isset($_GET['idEvent'])){
         $pdo = getDB();
+        $id_event = $_GET['idEvent'];
         try{
             $payload = getPayloadJWT($_COOKIE["auth"]);
             $idUser = $payload["id_utilisateur"];
@@ -22,7 +23,7 @@
 
             $stmt = $pdo->prepare($rqt);
             $stmt->execute([
-                ":id_event" => $unEvenement['id_evenement'],
+                ":id_event" => $id_event,
                 ":id_user" => $idUser,
             ]);
 
@@ -31,16 +32,17 @@
 
             if(!$dejaInscrit){
                 try{
-                    $rqt = "INSERT INTO inscriptions(id_evenement, id_utilisateur)
+                    $rqt = "INSERT INTO inscriptions(id_evenement, id_spectateur)
                         VALUES (:id_event, :id_user)";
 
                     $stmt = $pdo->prepare($rqt);
                     $stmt->execute([
-                        ":id_event" => $unEvenement['id_evenement'],
+                        ":id_event" => $id_event,
                         ":id_user" => $idUser,
                     ]);
 
-                    $result = $stmt->fetch(PDO::FETCH_ASSOC);
+                    $stmt->fetch(PDO::FETCH_ASSOC);
+                    echo 'true';
                 }
                 catch(PDOException $error){
                     addLog($error->getMessage(), "WARN");

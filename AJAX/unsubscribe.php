@@ -9,13 +9,54 @@
         }
     }
 
-    $pdo = getDB();
-    try{
-        $payload = getPayloadJWT($_COOKIE["auth"]);
-        $idUser = $payload["id_utilisateur"];
+    if(isset($_GET['idEvent'])){
+        $pdo = getDB();
+        $id_event = $_GET['idEvent'];
+        try{
+            $payload = getPayloadJWT($_COOKIE["auth"]);
+            $idUser = $payload["id_utilisateur"];
 
-        echo $idUser;
+            $rqt = "SELECT COUNT(*) as reponse
+                FROM inscriptions
+                WHERE id_evenement = :id_event
+                AND id_spectateur = :id_user";
+
+            $stmt = $pdo->prepare($rqt);
+            $stmt->execute([
+                ":id_event" => $id_event,
+                ":id_user" => $idUser,
+            ]);
+
+            $result = $stmt->fetch(PDO::FETCH_ASSOC);
+            $dejaInscrit = $result["reponse"];
+
+            if($dejaInscrit){
+                try{
+                    $rqt = "DELETE FROM inscriptions
+                        WHERE id_evenement = :id_event
+                        AND id_spectateur = :id_user";
+
+                    $stmt = $pdo->prepare($rqt);
+                    $stmt->execute([
+                        ":id_event" => $id_event,
+                        ":id_user" => $idUser,
+                    ]);
+
+                    $stmt->fetch(PDO::FETCH_ASSOC);
+                    echo 'true';
+                }
+                catch(PDOException $error){
+                    addLog($error->getMessage(), "WARN");
+                }
+            }
+            else{
+                echo 'false';
+            }
+        }
+        catch(PDOException $error){
+            addLog($error->getMessage(), "WARN");
+        }
     }
-    catch(PDOException $error){
-        addLog($error->getMessage(), "WARN");
+    else{
+        echo 'false';
     }

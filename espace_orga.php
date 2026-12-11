@@ -4,15 +4,27 @@
 
     verifCnx();
     $is_admin = isAdmin($_COOKIE['auth']);
+
+    if(!$is_admin){
+        header('Location: index.php');
+    }
+
     $lesEvenements = null;
+    $payload = getPayloadJWT($_COOKIE["auth"]);
+    $idUser = $payload["id_utilisateur"];
 
     $pdo = getDB();
     try{
         $rqt = "SELECT *
-            FROM evenements";
+                FROM evenements E
+                INNER JOIN gestions G
+                    ON E.id_evenement = G.id_evenement
+                WHERE G.id_organisateur = :organisateur";
             
         $stmt = $pdo->prepare($rqt);
-        $stmt->execute();
+        $stmt->execute([
+            "organisateur" => $idUser
+        ]);
         $lesEvenements = $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
     catch(PDOException $error){
@@ -32,7 +44,63 @@
     </header>
     <main>
         <div class="grid">
-                 
+                <?php
+                    for($i = 0; $i < count($lesEvenements); $i++){
+                        $unEvenement = $lesEvenements[$i];
+
+                        $nb_inscrits = 0;
+                        $id_event = $unEvenement['id_evenement'];
+
+                        try{
+                            $rqt = "SELECT nb_inscrits_evenement(:id_event)";
+
+                            $stmt = $pdo->prepare($rqt);
+                            $stmt->execute([
+                                ":id_event" => $id_event
+                            ]);
+
+                            $result = $stmt->fetch(PDO::FETCH_ASSOC);
+                            $nb_inscrits = $result["nb_inscrits_evenement('".$id_event."')"];
+                        }
+                        catch(PDOException $error){
+                            addLog($error->getMessage(), "WARN");
+                        }
+
+                        $places = $nb_inscrits.'/'.$unEvenement['places_max'];
+                        $color = "green";
+
+                        if($nb_inscrits == $unEvenement['places_max']){
+                            $places = "COMPLET !";
+                            $color = "red";
+                        }
+                        else if($nb_inscrits > $unEvenement['places_max']){
+                            $color = "transparent";
+                            $places = "";
+                        }
+                        else if($nb_inscrits >= ($unEvenement['places_max']/2)){
+                            $color = "#c78203";
+                        }
+
+                        if($is_admin){
+                            echo <<<HTML
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h3>{$unEvenement['nom']}</h3>
+                                        <p style="background-color:{$color};" class="places">{$places}</p>
+                                    </div>
+                                    <hr>
+                                    <img src="{$unEvenement['image_url']}" class="event"/>
+                                    <hr>
+                                    <div>
+                                        <p>{$unEvenement['description']}</p>
+                                        <p>{$unEvenement['date_heure_debut_prevue']}</p>
+                                    </div>
+                                    <button onclick="redirectionPage('./edit_event.php')">Modifier</button>
+                                </div>
+                            HTML;
+                        }
+                    }
+                ?>
         </div>
     </main>
     <footer>

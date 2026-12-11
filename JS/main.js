@@ -3,19 +3,15 @@ function refreshPage(){
 }
 
 function redirectionPage(page){
-    window.location.href = page+".php";
+    window.location.href = page;
 }
 
 async function subscribe(id_event){
     let data = await fetch('./AJAX/subscribe.php?idEvent='+id_event)
     let reponse = await data.text();
 
-    if(reponse = 'true'){
-        console.log('Inscription réussie')
-        refreshPage();
-    }
-    else{
-        console.log('Inscription ratée')
+    if(reponse == 'true'){
+        refreshPage()
     }
 }
 
@@ -23,10 +19,7 @@ async function unsubscribe(id_event){
     let data = await fetch('./AJAX/unsubscribe.php?idEvent='+id_event)
     let reponse = await data.text();
 
-    if(reponse = 'true'){
-        console.log('Désinscription réussie')
-    }
-    else{
-        console.log('Désincription ratée')
+    if(reponse == 'true'){
+        refreshPage()
     }
 }
