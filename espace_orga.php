@@ -4,6 +4,11 @@
 
     verifCnx();
     $is_admin = isAdmin($_COOKIE['auth']);
+
+    if(!$is_admin){
+        header('Location: index.php');
+    }
+
     $lesEvenements = null;
     $payload = getPayloadJWT($_COOKIE["auth"]);
     $idUser = $payload["id_utilisateur"];

@@ -23,3 +23,12 @@ async function unsubscribe(id_event){
         refreshPage()
     }
 }
+
+async function edit(id_event){
+    let data = await fetch('./AJAX/espace_orga.php?idEvent='+id_event)
+    let reponse = await data.text();
+
+    if(reponse == 'true'){
+        refreshPage()
+    }
+}
