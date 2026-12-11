@@ -9,6 +9,8 @@
         header('Location: index.php');
     }
 
+    $id_event = $_GET['idEvent'];
+
     $lesEvenements = null;
     $payload = getPayloadJWT($_COOKIE["auth"]);
     $idUser = $payload["id_utilisateur"];
@@ -94,18 +96,18 @@
 
             $champs_a_update = rtrim($champs_a_update, ',');
 
-            $flag[':id_user'] = $id_user;
+            $flag[':id_evenement'] = $id_event;
         
-            $rqt = "UPDATE users
+            $rqt = "UPDATE evenements
                     SET $champs_a_update
-                    WHERE id_user = :id_user";
+                    WHERE id_evenement = :id_evenement";
 
             $stmt = $pdo->prepare($rqt);
             $stmt->execute($flag);
 
             $result = $stmt->fetch(PDO::FETCH_ASSOC);
 
-            header("Location: profile.php");
+            header("Location: edit_event.php");
         }
         catch(PDOException $error){
             addLog($error->getMessage(), "WARN");
