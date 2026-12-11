@@ -90,7 +90,6 @@
                                         <p>{$unEvenement['description']}</p>
                                         <p>{$unEvenement['date_heure_debut_prevue']}</p>
                                     </div>
-                                    <button onclick="subscribe()">{$inscrit}</button>
                                 </div>
                             HTML;
                         }
