@@ -95,7 +95,7 @@
                                         <p>{$unEvenement['description']}</p>
                                         <p>{$unEvenement['date_heure_debut_prevue']}</p>
                                     </div>
-                                    <button>Modifier</button>
+                                    <button href="./edit_event.php">Modifier</button>
                                 </div>
                             HTML;
                         }
