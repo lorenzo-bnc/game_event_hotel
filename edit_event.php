@@ -1,40 +1,49 @@
 <?php
     include('./libs/lib_auth.php');
     include("./libs/lib_log.php");
-
     verifCnx();
+
     $is_admin = isAdmin($_COOKIE['auth']);
 
-    if(!$is_admin){
+    if(!$is_admin || !isset($_GET['idEvent'])){
         header('Location: index.php');
     }
 
     $id_event = $_GET['idEvent'];
-
-    $lesEvenements = null;
-    $payload = getPayloadJWT($_COOKIE["auth"]);
-    $idUser = $payload["id_utilisateur"];
-
     $pdo = getDB();
+
+    try{
+        $rqt = "SELECT * 
+            FROM evenements 
+            WHERE id_evenement = :id_event";
+
+        $stmt = $pdo->prepare($rqt);
+        $stmt->execute([
+            ":id_event" => $id_event
+        ]);
+
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+        $dataEvent = $result;
+    }
+    catch(PDOException $error){
+        addLog($error->getMessage(), "WARN");
+    }
 
     if(
         isset($_POST["nom"]) ||
         isset($_POST["description"]) ||
         isset($_POST["placeMax"]) ||
-        isset($_POST["dateHeureDebut"]) ||
-        isset($_POST["dateHeureFin"]) ||
         isset($_POST["dateHeureDebutPrevue"]) ||
         isset($_POST["dateHeureFinPrevue"]) ||
         isset($_FILES["pictureEvent"])
-        
     ){
         try{
             $champs_a_update = "";
             $flag = [];
 
             if(isset($_POST['nom']) && $_POST['nom'] != ""){
-                $champs_a_update .= "nom = :name,";
-                $flag[":name"] = $_POST['nom'];
+                $champs_a_update .= "nom = :nom,";
+                $flag[":nom"] = $_POST['nom'];
             };
 
             if(isset($_POST['description']) && $_POST['description'] != ""){
@@ -47,16 +56,6 @@
                 $flag[":placeMax"] = $_POST['placeMax'];
             };
 
-            if(isset($_POST['dateHeureDebut']) && $_POST['dateHeureDebut'] != ""){
-                $champs_a_update .= "date_heure_debut = :dateHeureDebut,";
-                $flag[":dateHeureDebut"] = $_POST['dateHeureDebut'];
-            };
-
-            if(isset($_POST['dateHeureFin']) && $_POST['dateHeureFin'] != ""){
-                $champs_a_update .= "date_heure_fin = :dateHeureFin,";
-                $flag[":dateHeureFin"] = $_POST['dateHeureFin'];
-            };
-
             if(isset($_POST['dateHeureDebutPrevue']) && $_POST['dateHeureDebutPrevue'] != ""){
                 $champs_a_update .= "date_heure_debut_prevue = :dateHeureDebutPrevue,";
                 $flag[":dateHeureDebutPrevue"] = $_POST['dateHeureDebutPrevue'];
@@ -67,10 +66,10 @@
                 $flag[":dateHeureFinPrevue"] = $_POST['dateHeureFinPrevue'];
             };
 
-            if(isset($_FILES["picture"])){
-                $file_type = $_FILES["picture"]["type"];
-                $file_name = $_FILES["picture"]["name"];
-                $file_tmp_name = $_FILES["picture"]["tmp_name"];
+            if(isset($_FILES["pictureEvent"])){
+                $file_type = $_FILES["pictureEvent"]["type"];
+                $file_name = $_FILES["pictureEvent"]["name"];
+                $file_tmp_name = $_FILES["pictureEvent"]["tmp_name"];
 
                 $isCorrectFileType = false;
                 $file_autorisees = ["JPEG","jpeg","png","PNG","jpg","JPG"];
@@ -91,7 +90,7 @@
                 }
 
                 $champs_a_update .= "image_url = :url,";
-                $flag[":url"] = $file_name;
+                $flag[":url"] = $chemin_complet;
             };
 
             $champs_a_update = rtrim($champs_a_update, ',');
@@ -107,7 +106,7 @@
 
             $result = $stmt->fetch(PDO::FETCH_ASSOC);
 
-            header("Location: edit_event.php");
+            header("Location: espace_orga.php");
         }
         catch(PDOException $error){
             addLog($error->getMessage(), "WARN");
@@ -121,7 +120,7 @@
 <html lang="en">
 <head>
     <?php require_once('./includes/header.php'); ?>
-    <title> Profile </title>
+    <title><?= $dataEvent['nom'] ?></title>
 </head>
 <body>
     <div id="content">
@@ -131,14 +130,12 @@
         <main>
             <form method="POST" enctype="multipart/form-data">
                 <h1>Modifier vos informations</h1>
-                <input type="text" name="nom" placeholder="">
-                <textarea type="text" name="description" placeholder=""></textarea>
-                <input type="number" name="placeMax" placeholder="">
-                <input type="date" name="dateHeureDebut" placeholder="">
-                <input type="date" name="dateHeureFin" placeholder="">
-                <input type="date" name="dateHeureDebutPrevue" placeholder="">
-                <input type="date" name="dateHeureFinPrevue" placeholder="">
-                <input type="file" name="picture">
+                <input type="text" name="nom" placeholder="<?= $dataEvent['nom'] ?>">
+                <textarea type="text" name="description" placeholder="<?= $dataEvent['description'] ?>"></textarea>
+                <input type="number" name="placeMax" placeholder="<?= $dataEvent['places_max'] ?>">
+                <input type="datetime-local" name="dateHeureDebutPrevue" placeholder="<?= date('d/m/Y h\hi', strtotime($dataEvent['date_heure_debut_prevue'])) ?>">
+                <input type="datetime-local" name="dateHeureFinPrevue" placeholder="<?= $dataEvent['date_heure_fin_prevue'] ?>">
+                <input type="file" name="pictureEvent" class="edit_image" style="background-image: url('<?= $dataEvent['image_url'] ?>');">
                 <button type="submit">Enregistrer</button>
             </form>
         </main>

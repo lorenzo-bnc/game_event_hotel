@@ -113,7 +113,7 @@ form{
     background-color: #2a2a2a;
     border-radius: 15px;
 }
-input{
+input, textarea{
     border-radius: 20px;
     border: 1px solid gainsboro;
     padding: 10px;
@@ -127,4 +127,10 @@ button{
 }
 a.auth{
     text-decoration: underline;
+}
+input.edit_image{
+    width: 400px;
+    height: 250px;
+    background-size: cover;
+    background-blend-mode: soft-light;
 }

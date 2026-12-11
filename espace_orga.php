@@ -36,7 +36,7 @@
 <html lang="en">
 <head>
     <?php require_once('./includes/header.php'); ?>
-    <title>Accueil</title>
+    <title>Espace Organisateur</title>
 </head>
 <body>
     <header>

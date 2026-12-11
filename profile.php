@@ -47,7 +47,7 @@ if(
             <input type="email" name="email" placeholder="<?= $dataUser['email'] ?>">
             <input type="text" name="nom" placeholder="<?= $dataUser['nom'] ?>">
             <input type="text" name="prenom" placeholder="<?= $dataUser['prenom'] ?>">
-            <input type="pwd" name="password" placeholder="<?= $dataUser['*********'] ?>">
+            <input type="pwd" name="password" placeholder="**********">
             <button type="submit">Enregistrer</button>
         </form>
     </main>
