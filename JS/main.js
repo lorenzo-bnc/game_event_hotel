@@ -12,6 +12,7 @@ async function subscribe(id_event){
 
     if(reponse = 'true'){
         console.log('Inscription réussie')
+        refreshPage();
     }
     else{
         console.log('Inscription ratée')

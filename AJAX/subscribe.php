@@ -32,9 +32,7 @@
             if(!$dejaInscrit){
                 try{
                     $rqt = "INSERT INTO inscriptions(id_evenement, id_utilisateur)
-                        VALUES (id_evenement
-                        WHERE id_evenement = :id_event
-                        AND id_spectateur = :id_user";
+                        VALUES (:id_event, :id_user)";
 
                     $stmt = $pdo->prepare($rqt);
                     $stmt->execute([

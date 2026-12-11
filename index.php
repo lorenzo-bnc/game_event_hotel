@@ -38,16 +38,17 @@
             <?php
                 foreach($lesEvenements as $unEvenement){
                     $nb_inscrits = 0;
+                    $id_event = $unEvenement['id_evenement'];
                     try{
                         $rqt = "SELECT nb_inscrits_evenement(:id_event)";
 
                         $stmt = $pdo->prepare($rqt);
                         $stmt->execute([
-                            ":id_event" => $unEvenement['id_evenement']
+                            ":id_event" => $id_event
                         ]);
 
                         $result = $stmt->fetch(PDO::FETCH_ASSOC);
-                        $nb_inscrits = $result["nb_inscrits_evenement('".$unEvenement['id_evenement']."')"];
+                        $nb_inscrits = $result["nb_inscrits_evenement('".$id_event."')"];
                     }
                     catch(PDOException $error){
                         addLog($error->getMessage(), "WARN");
@@ -60,9 +61,14 @@
                         $places = "COMPLET !";
                         $color = "red";
                     }
+                    else if($nb_inscrits > $unEvenement['places_max']){
+                        $color = "transparent";
+                        $places = "";
+                    }
                     else if($nb_inscrits >= ($unEvenement['places_max']/2)){
                         $color = "#c78203";
                     }
+                    
 
                     try{
                         $rqt = "SELECT COUNT(*) as reponse
@@ -72,7 +78,7 @@
 
                         $stmt = $pdo->prepare($rqt);
                         $stmt->execute([
-                            ":id_event" => $unEvenement['id_evenement'],
+                            ":id_event" => $id_event,
                             ":id_user" => $idUser,
                         ]);
 
@@ -84,11 +90,11 @@
                     }
 
                     $inscrit = "S'inscrire";
-                    $action = "subscribe.php";
+                    $action = "subscribe()";
 
                     if($dejaInscrit){
                         $inscrit = "Se désinscrire";
-                        $action = "unsubscribe.php";
+                        $action = "unsubscribe()";
                     }
 
                     if(!$is_admin){
@@ -105,7 +111,7 @@
                                     <p>{$unEvenement['description']}</p>
                                     <p>{$unEvenement['date_heure_debut_prevue']}</p>
                                 </div>
-                                <button onclick="./AJAX/{$action}">{$inscrit}</button>
+                                <button onclick="subscribe()">{$inscrit}</button>
                             </div>
                         HTML;
                     }
