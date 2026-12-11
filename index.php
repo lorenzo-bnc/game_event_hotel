@@ -39,7 +39,7 @@
                 foreach($lesEvenements as $unEvenement){
                     $nb_inscrits = 0;
                     $id_event = $unEvenement['id_evenement'];
-                    
+
                     try{
                         $rqt = "SELECT nb_inscrits_evenement(:id_event)";
 
@@ -138,8 +138,6 @@
             ?>            
         </div>
     </main>
-    <footer>
-
-    </footer>
+    <?php require_once('./includes/footer.php'); ?>
 </body>
 </html>

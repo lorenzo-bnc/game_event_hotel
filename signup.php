@@ -47,14 +47,15 @@
     </header>
     <main>
         <form method="POST">
+            <h1>S'inscrire</h1>
             <input type="text" name="prenom" placeholder="Prénom" required>
             <input type="email" name="email" placeholder="Email" required>
             <input type="password" name="password" placeholder="Mot de passe" required>
             <button type="submit">S'inscrire</button>
+            <hr>
+            <p>Déjà un compte ? <a href="login.php" class="auth">Se connecter</a></p>
         </form>
     </main>
-    <footer>
-
-    </footer>
+    <?php require_once('./includes/footer.php'); ?>
 </body>
 </html>

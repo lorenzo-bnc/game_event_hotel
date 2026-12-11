@@ -75,13 +75,14 @@
     </header>
     <main>
         <form method="POST">
+            <h1>Se connecter</h1>
             <input type="email" name="email" placeholder="Entrez votre email" required>
             <input type="password" name="password" placeholder="Entrez votre mot de passe" required>
             <button type="submit">Se connecter</button>
+            <hr>
+            <p>Pas encore de compte ? <a href="signup.php" class="auth">S'inscrire</a></p>
         </form>
     </main>
-    <footer>
-
-    </footer>
+    <?php require_once('./includes/footer.php'); ?>
 </body>
 </html>
