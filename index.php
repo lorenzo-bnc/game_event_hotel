@@ -1,6 +1,7 @@
 <?php
     include('./libs/lib_auth.php');
     include("./libs/lib_log.php");
+    include('./libs/lib_utils.php');
 
     verifCnx();
     $is_admin = isAdmin($_COOKIE['auth']);
@@ -72,11 +73,18 @@
                         $color = "#c78203";
                     }
 
-                    if($date > strtotime($unEvenement['date_heure_debut_prevue'])){
+                    $date_heure_debut_prevue = $unEvenement['date_heure_debut_prevue'];
+                    $date_heure_fin_prevue = $unEvenement['date_heure_fin_prevue'];
+                    $date_heure_fin = $unEvenement['date_heure_fin'];
+
+                    if($date > strtotime($date_heure_fin)){
                         $places = "TERMINÉ !";
                         $color = "gray";
                     }
                     
+                    if(est_en_cours($date_heure_debut_prevue, $date_heure_fin_prevue)){
+                        $en_cours = "<p style='background-color: red;' class='places'>EN COURS</p>";
+                    }
 
                     try{
                         $rqt = "SELECT COUNT(*) as reponse
@@ -110,7 +118,10 @@
                             <div class="card">
                                 <div class="card-header">
                                     <h3>{$unEvenement['nom']}</h3>
-                                    <p style="background-color:{$color};" class="places">{$places}</p>
+                                    <div>
+                                        $en_cours
+                                        <p style="background-color:{$color};" class="places">{$places}</p>
+                                    </div>
                                 </div>
                                 <hr>
                                 <img src="{$unEvenement['image_url']}" class="event"/>

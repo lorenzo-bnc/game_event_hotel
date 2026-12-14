@@ -1,7 +1,4 @@
 <?php
-
-include('./libs/lib_bdd.php');
-
 function est_en_cours(string $date_debut, string $date_fin){
     $TS_date_debut = strtotime($date_debut);
     $TS_date_fin = strtotime($date_fin);
