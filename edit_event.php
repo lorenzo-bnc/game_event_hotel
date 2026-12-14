@@ -66,7 +66,7 @@
                 $flag[":dateHeureFinPrevue"] = $_POST['dateHeureFinPrevue'];
             };
 
-            if(isset($_FILES["pictureEvent"])){
+            if(isset($_FILES["pictureEvent"]) && $_FILES["pictureEvent"]['error'] == 0){
                 $file_type = $_FILES["pictureEvent"]["type"];
                 $file_name = $_FILES["pictureEvent"]["name"];
                 $file_tmp_name = $_FILES["pictureEvent"]["tmp_name"];
