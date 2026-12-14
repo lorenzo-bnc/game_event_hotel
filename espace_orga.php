@@ -1,6 +1,7 @@
 <?php
     include('./libs/lib_auth.php');
     include("./libs/lib_log.php");
+    include('./libs/lib_utils.php');
 
     verifCnx();
     $is_admin = isAdmin($_COOKIE['auth']);
