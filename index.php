@@ -74,7 +74,7 @@
 
                     if($date > strtotime($unEvenement['date_heure_debut_prevue'])){
                         $places = "TERMINÉ !";
-                        $color = "dark-grey";
+                        $color = "gray";
                     }
                     
 

@@ -69,6 +69,8 @@
                         $places = $nb_inscrits.'/'.$unEvenement['places_max'];
                         $color = "green";
 
+                        $date = strtotime(date('Y-m-d H:i:s'));
+
                         if($nb_inscrits == $unEvenement['places_max']){
                             $places = "COMPLET !";
                             $color = "red";
@@ -79,6 +81,11 @@
                         }
                         else if($nb_inscrits >= ($unEvenement['places_max']/2)){
                             $color = "#c78203";
+                        }
+
+                        if($date > strtotime($unEvenement['date_heure_debut_prevue'])){
+                            $places = "TERMINÉ !";
+                            $color = "gray";
                         }
 
                         if($is_admin){
