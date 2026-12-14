@@ -42,13 +42,13 @@
             $flag = [];
 
             if(isset($_POST['nom']) && $_POST['nom'] != ""){
-                $champs_a_update .= "nom = :nom,";
-                $flag[":nom"] = $_POST['nom'];
+                $champs_a_update .= "nom = :name,";
+                $flag[":name"] = $_POST['nom'];
             };
 
             if(isset($_POST['description']) && $_POST['description'] != ""){
-                $champs_a_update .= "description = :description,";
-                $flag[":description" ] = $_POST['description'];
+                $champs_a_update .= "description = :desc,";
+                $flag[":desc" ] = $_POST['description'];
             };
 
             if(isset($_POST['placeMax']) && $_POST['placeMax'] != ""){
