@@ -133,8 +133,8 @@
                 <input type="text" name="nom" placeholder="<?= $dataEvent['nom'] ?>">
                 <textarea type="text" name="description" placeholder="<?= $dataEvent['description'] ?>"></textarea>
                 <input type="number" name="placeMax" placeholder="<?= $dataEvent['places_max'] ?>">
-                <input type="datetime-local" min="<?php date('Y-m-d') ?>" name="dateHeureDebutPrevue" placeholder="<?= date('d/m/Y h\hi', strtotime($dataEvent['date_heure_debut_prevue'])) ?>">
-                <input type="datetime-local" min="<?php date('Y-m-d') ?>" name="dateHeureFinPrevue" placeholder="<?= $dataEvent['date_heure_fin_prevue'] ?>">
+                <input type="datetime-local" min="<?= date('Y-m-d') ?>" name="dateHeureDebutPrevue" placeholder="<?= date('d/m/Y h\hi', strtotime($dataEvent['date_heure_debut_prevue'])) ?>">
+                <input type="datetime-local" min="<?= date('Y-m-d') ?>" name="dateHeureFinPrevue" placeholder="<?= $dataEvent['date_heure_fin_prevue'] ?>">
                 <input type="file" name="pictureEvent" class="edit_image" style="background-image: url('<?= $dataEvent['image_url'] ?>');">
                 <button type="submit">Enregistrer</button>
             </form>
