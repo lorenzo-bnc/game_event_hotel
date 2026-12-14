@@ -94,16 +94,22 @@
                         $date_heure_debut_prevue = $unEvenement['date_heure_debut_prevue'];
                         $date_heure_fin_prevue = $unEvenement['date_heure_fin_prevue'];
                         $date_heure_fin = $unEvenement['date_heure_fin'];
+
+                        if(est_en_cours($date_heure_debut_prevue, $date_heure_fin_prevue)){
+                            $en_cours = "<p style='background-color: red;' class='places'>EN COURS</p>";
+                            $finir_event = "<button onclick='end_event($id_event)'>FINIR</button>";
+                        }
     
                         if($date > strtotime($date_heure_fin) && strtotime($date_heure_fin) != null){
                             $places = "";
+                            $en_cours = "";
+                            $finir_event = "";
+
                             $color = "gray";
                             $est_termine = "<p style='background-color:$color' class='places'>TERMINÉ !</p>";
                         }
-                        
-                        if(est_en_cours($date_heure_debut_prevue, $date_heure_fin_prevue)){
-                            $en_cours = "<p style='background-color: red;' class='places'>EN COURS</p>";
-                            $finir_event = "<button style='background-color: blue; border-radius:0; border:0;' class='places'>FINIR</button>";
+                        elseif($date > strtotime($date_heure_fin_prevue)){
+                            $finir_event = "<button onclick='end_event($id_event)'>FINIR</button>";
                         }
 
                         if($is_admin){
