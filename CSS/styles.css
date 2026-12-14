@@ -79,6 +79,11 @@ div.card-header{
     gap: 10px;
 }
 
+div.infos{
+    display: flex;
+    gap: 10px;
+}
+
 button, input{
     padding: 10px;
 

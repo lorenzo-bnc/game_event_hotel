@@ -56,14 +56,20 @@
                         addLog($error->getMessage(), "WARN");
                     }
 
-                    $places = $nb_inscrits.'/'.$unEvenement['places_max'];
+                    $en_cours = "";
+                    $est_termine = "";
+                    $finir_event = "";
+
                     $color = "green";
+
+                    $places_max = $unEvenement['places_max'];
+                    $places = "<p style='background-color:$color' class='places'>$nb_inscrits/$places_max</p>";
 
                     $date = strtotime(date('Y-m-d H:i:s'));
 
                     if($nb_inscrits == $unEvenement['places_max']){
-                        $places = "COMPLET !";
                         $color = "red";
+                        $places = "<p style='background-color:$color' class='places'>COMPLET !</p>";
                     }
                     else if($nb_inscrits > $unEvenement['places_max']){
                         $color = "transparent";
@@ -71,19 +77,22 @@
                     }
                     else if($nb_inscrits >= ($unEvenement['places_max']/2)){
                         $color = "#c78203";
+                        $places = "<p style='background-color:$color' class='places'>$nb_inscrits/$places_max</p>";
                     }
 
                     $date_heure_debut_prevue = $unEvenement['date_heure_debut_prevue'];
                     $date_heure_fin_prevue = $unEvenement['date_heure_fin_prevue'];
                     $date_heure_fin = $unEvenement['date_heure_fin'];
 
-                    if($date > strtotime($date_heure_fin)){
-                        $places = "TERMINÉ !";
+                    if($date > strtotime($date_heure_fin) && strtotime($date_heure_fin) != null){
+                        $places = "";
                         $color = "gray";
+                        $est_termine = "<p style='background-color:$color' class='places'>TERMINÉ !</p>";
                     }
                     
                     if(est_en_cours($date_heure_debut_prevue, $date_heure_fin_prevue)){
                         $en_cours = "<p style='background-color: red;' class='places'>EN COURS</p>";
+                        $finir_event = "<button style='background-color: blue; border-radius:0; border:0;' class='places'>FINIR</button>";
                     }
 
                     try{
@@ -118,9 +127,10 @@
                             <div class="card">
                                 <div class="card-header">
                                     <h3>{$unEvenement['nom']}</h3>
-                                    <div>
+                                    <div class="infos">
                                         $en_cours
-                                        <p style="background-color:{$color};" class="places">{$places}</p>
+                                        $places
+                                        $est_termine
                                     </div>
                                 </div>
                                 <hr>
@@ -139,7 +149,12 @@
                             <div class="card">
                                 <div class="card-header">
                                     <h3>{$unEvenement['nom']}</h3>
-                                    <p style="background-color:{$color};" class="places">{$places}</p>
+                                    <div class="infos">
+                                        $finir_event
+                                        $en_cours
+                                        $places
+                                        $est_termine
+                                    </div>
                                 </div>
                                 <hr>
                                 <img src="{$unEvenement['image_url']}" class="event"/>
