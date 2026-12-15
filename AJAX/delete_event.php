@@ -1,0 +1,49 @@
+<?php
+    include('./libs/lib_auth.php');
+    include("./libs/lib_log.php");
+    verifCnx();
+
+    $is_admin = isAdmin($_COOKIE['auth']);
+
+    if(!$is_admin){
+        header('Location: index.php');
+    }
+
+    $payload = getPayloadJWT($_COOKIE["auth"]);
+    $idOrganisateur = $payload["id_utilisateur"];
+
+    if(isset($_GET['idEvent'])){
+        $idEvenement = $_GET["idEvent"];
+    }
+
+    $pdo = getDB();
+
+    try{
+        $rqt = "DELETE
+                FROM gestions
+                WHERE id_organisateur = :id_orga";
+
+        $stmt = $pdo->prepare($rqt);
+        $stmt->execute([
+            ":id_orga" => $idOrganisateur,
+        ]);
+    }
+    catch(PDOException $error){
+        addLog($error->getMessage(), "WARN");
+    }
+
+    try{
+        $rqt = "DELETE
+                FROM evenements
+                WHERE id_evenement = :id_event";
+                
+        $stmt = $pdo->prepare($rqt);
+        $stmt = $pdo->prepare($rqt);
+        $stmt->execute([
+            ":id_event" => $idEvenement,
+        ]);
+    }
+    catch(PDOException $error){
+        addLog($error->getMessage(), "WARN");
+}
+?>
