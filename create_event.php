@@ -16,7 +16,7 @@
         $description = $_POST["description"];
         $placesMax = $_POST["placesMax"];
         $dateHeureDebutPrevue = $_POST["dateHeureDebutPrevue"];
-        $dateHeureDebutFin = $_POST["dateHeureDebutFin"];
+        $dateHeureFinPrevue = $_POST["dateHeureFinPrevue"];
         $image = $_FILES["picture"];
         $rqt = "INSERT INTO evenements (nom, description, places_max, date_heure_debut_prevue, date_heure_fin_prevue,image_url)
                 VALUES (:nom, :description, :placesMax, :dateHeureDebutPrevue, :dateHeureFinPrevue, :image_url)";
@@ -51,7 +51,7 @@
                 <h1>Créer un événement</h1>
                 <input type="text" name="nom" placeholder="Nom" required>
                 <textarea type="text" name="description" placeholder="Description"></textarea>
-                <input type="number" name="placeMax" placeholder="Places max" required>
+                <input type="number" name="placesMax" placeholder="Places max" required>
                 <input type="datetime-local" min="<?= date('Y-m-d\TH:i') ?>" name="dateHeureDebutPrevue" placeholder="Date heure prevue" required>
                 <input type="datetime-local" min="<?= date('Y-m-d\TH:i') ?>" name="dateHeureFinPrevue" placeholder="Date fin prevue" required>
                 <input type="file" name="picture" required>
