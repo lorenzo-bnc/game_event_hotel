@@ -38,3 +38,12 @@ async function end_event(id_event){
         setTimeout(refreshPage, 1200)
     }
 }
+
+async function delete_event(id_event){
+    let data = await fetch('./AJAX/delete_event.php?idEvent='+id_event)
+    let reponse = await data.text();
+
+    if(reponse == 'true'){
+        refreshPage()
+    }
+}
