@@ -128,8 +128,9 @@
             <?php require_once('./includes/navbar.php'); ?>
         </header>
         <main>
+            <h1><?= $dataEvent['nom'] ?></h1>
             <form method="POST" enctype="multipart/form-data">
-                <h1>Modifier vos informations</h1>
+                <h1>Modifier <?= $dataEvent['nom'] ?></h1>
                 <input type="text" name="nom" placeholder="<?= $dataEvent['nom'] ?>">
                 <textarea type="text" name="description" placeholder="<?= $dataEvent['description'] ?>"></textarea>
                 <input type="number" name="placeMax" placeholder="<?= $dataEvent['places_max'] ?>">

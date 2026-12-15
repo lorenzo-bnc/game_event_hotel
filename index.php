@@ -35,6 +35,7 @@
         <?php require_once('./includes/navbar.php'); ?>
     </header>
     <main>
+        <h1>Nos évènements</h1>
         <div class="grid">
             <?php
                 foreach($lesEvenements as $unEvenement){
@@ -93,13 +94,11 @@
                         $places = "";
                         $en_cours = "";
                         $finir_event = "";
-                        
+
                         $color = "gray";
                         $est_termine = "<p style='background-color:$color' class='places'>TERMINÉ !</p>";
                     }
                     
-                    
-
                     try{
                         $rqt = "SELECT COUNT(*) as reponse
                             FROM inscriptions
@@ -171,7 +170,6 @@
                             </div>
                         HTML;
                     }
-                    
                 }
             ?>            
         </div>

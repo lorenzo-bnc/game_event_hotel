@@ -44,6 +44,9 @@
         <?php require_once('./includes/navbar.php'); ?>
     </header>
     <main>
+        <h1>Ajouter évènements</h1>
+        <button onclick="redirectionPage('./create_event.php')">Ajouter</button>
+        <h1>Éditer évènements</h1>
         <div class="grid">
                 <?php
                     for($i = 0; $i < count($lesEvenements); $i++){

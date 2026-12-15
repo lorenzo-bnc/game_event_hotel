@@ -1,0 +1,19 @@
+
+[INFO] - test@example.com s'est connecté;
+[INFO] - test@example.com s'est connecté;
+[INFO] - test@example.com s'est connecté;
+[WARN] - SQLSTATE[HY093]: Invalid parameter number: parameter was not defined;
+[WARN] - SQLSTATE[HY093]: Invalid parameter number: parameter was not defined;
+[WARN] - SQLSTATE[HY093]: Invalid parameter number: parameter was not defined;
+[WARN] - SQLSTATE[HY093]: Invalid parameter number: parameter was not defined;
+[WARN] - SQLSTATE[HY093]: Invalid parameter number: parameter was not defined;
+[WARN] - SQLSTATE[HY093]: Invalid parameter number: parameter was not defined;
+[WARN] - SQLSTATE[HY093]: Invalid parameter number: parameter was not defined;
+[WARN] - SQLSTATE[HY093]: Invalid parameter number: parameter was not defined;
+[WARN] - SQLSTATE[HY093]: Invalid parameter number: parameter was not defined;
+[INFO] - test@example.com s'est connecté;
+[WARN] - SQLSTATE[HY093]: Invalid parameter number: parameter was not defined;
+[WARN] - SQLSTATE[HY093]: Invalid parameter number: parameter was not defined;
+[INFO] - test@example.com s'est connecté;
+[INFO] - test@example.com s'est connecté;
+[INFO] - test@example.com s'est connecté;
