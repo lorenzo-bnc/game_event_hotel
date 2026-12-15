@@ -34,7 +34,7 @@
                     ":description" => $description,
                     ":placesMax" => $placesMax,
                     ":dateHeureDebutPrevue" => $dateHeureDebutPrevue,
-                    ":dateHeureDebutFin" => $dateHeureDebutFin,
+                    ":dateHeureFinPrevue" => $dateHeureFinPrevue,
                     ":image_url" => $image,
                 ]);
             }
