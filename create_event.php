@@ -9,30 +9,38 @@
         header('Location: index.php');
     }
 
-    $pdo = getDB();
+    if( isset($_POST["nom"]) &&
+        isset($_POST["description"]) && 
+        isset($_POST["placesMax"]) && 
+        isset($_POST["dateHeureDebutPrevue"]) && 
+        isset($_POST["dateHeureFinPrevue"]) && 
+        isset($_FILES["picture"])){
+            try{
+                $nom = $_POST["nom"];
+                $description = $_POST["description"];
+                $placesMax = $_POST["placesMax"];
+                $dateHeureDebutPrevue = $_POST["dateHeureDebutPrevue"];
+                $dateHeureFinPrevue = $_POST["dateHeureFinPrevue"];
+                $image = $_FILES["picture"]["name"];
 
-     try{
-        $nom = $_POST["nom"];
-        $description = $_POST["description"];
-        $placesMax = $_POST["placesMax"];
-        $dateHeureDebutPrevue = $_POST["dateHeureDebutPrevue"];
-        $dateHeureFinPrevue = $_POST["dateHeureFinPrevue"];
-        $image = $_FILES["picture"];
-        $rqt = "INSERT INTO evenements (nom, description, places_max, date_heure_debut_prevue, date_heure_fin_prevue,image_url)
-                VALUES (:nom, :description, :placesMax, :dateHeureDebutPrevue, :dateHeureFinPrevue, :image_url)";
+                $pdo = getDB();
 
-        $stmt = $pdo->prepare($rqt);
-        $stmt->execute([
-            ":nom" => $nom,
-            ":description" => $description,
-            ":placesMax" => $placesMax,
-            ":dateHeureDebutPrevue" => $dateHeureDebutPrevue,
-            ":dateHeureDebutFin" => $dateHeureDebutFin,
-            ":image_url" => $image,
-        ]);
-    }
-    catch(PDOException $error){
-        addLog($error->getMessage(), "WARN");
+                $rqt = "INSERT INTO evenements (nom, description, places_max, date_heure_debut_prevue, date_heure_fin_prevue,image_url)
+                        VALUES (:nom, :description, :placesMax, :dateHeureDebutPrevue, :dateHeureFinPrevue, :image_url)";
+
+                $stmt = $pdo->prepare($rqt);
+                $stmt->execute([
+                    ":nom" => $nom,
+                    ":description" => $description,
+                    ":placesMax" => $placesMax,
+                    ":dateHeureDebutPrevue" => $dateHeureDebutPrevue,
+                    ":dateHeureDebutFin" => $dateHeureDebutFin,
+                    ":image_url" => $image,
+                ]);
+            }
+            catch(PDOException $error){
+                addLog($error->getMessage(), "WARN");
+            }
     }
 ?>
 
