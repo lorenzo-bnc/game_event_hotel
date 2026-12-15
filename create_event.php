@@ -11,14 +11,13 @@
 
     $pdo = getDB();
 
-    $nom = $_POST["nom"];
-    $description = $_POST["description"];
-    $placesMax = $_POST["placesMax"];
-    $dateHeureDebutPrevue = $_POST["dateHeureDebutPrevue"];
-    $dateHeureDebutFin = $_POST["dateHeureDebutFin"];
-    $image = $_FILES["picture"];
-
      try{
+        $nom = $_POST["nom"];
+        $description = $_POST["description"];
+        $placesMax = $_POST["placesMax"];
+        $dateHeureDebutPrevue = $_POST["dateHeureDebutPrevue"];
+        $dateHeureDebutFin = $_POST["dateHeureDebutFin"];
+        $image = $_FILES["picture"];
         $rqt = "INSERT INTO evenements (nom, description, places_max, date_heure_debut_prevue, date_heure_fin_prevue,image_url)
                 VALUES (:nom, :description, :placesMax, :dateHeureDebutPrevue, :dateHeureFinPrevue, :image_url)";
 
